@@ -1,5 +1,22 @@
 # @tanstack/ai-harness
 
+## 0.11.0
+
+### Minor Changes
+
+- [#2543](https://github.com/TanStack/ai/pull/2543) [`54aa80a`](https://github.com/TanStack/ai/commit/54aa80a2a4b2f70649d0c92f41c68823fdbc423d) - `workspaceTools()` has a `cwd` option: the working folder of a thread that has no `cwd` setting, relative to `root`. Relative paths, `bash`, and the system prompt start there, and `formatter()` resolves a relative write path from the same folder. The `cwd` thread setting still wins over it. A folder outside `root` is refused, like the setting. The thread does not store the option, so a harness can start every thread in one folder of a monorepo without an `updateThreadSettings` call for each thread.
+
+### Patch Changes
+
+- [#2595](https://github.com/TanStack/ai/pull/2595) [`f37c429`](https://github.com/TanStack/ai/commit/f37c4295b4034718eda14b1716071e0acd8731d6) - Coalesce streamed log events while a slow log store append is in flight instead of queuing a separate append on every `bufferStreamWriteMs` tick.
+
+- [#2592](https://github.com/TanStack/ai/pull/2592) [`4661097`](https://github.com/TanStack/ai/commit/46610972de4d8465edf6e06d8db164d20f174ad8) - A prompt queued behind a turn that stops for an approval is no longer dropped. It used to start as soon as the turn stopped, fail with "Thread has pending interrupts" and never reach the transcript. While the thread waits for interrupts, only the turn that answers them starts now; queued prompts stay queued, in order, and run after the answer.
+
+- Updated dependencies [[`527cf12`](https://github.com/TanStack/ai/commit/527cf128cc953e85c1adfb954dd02035a4372ac0), [`4f2ed1c`](https://github.com/TanStack/ai/commit/4f2ed1c6153db2ca3b3b148662633a05169dc7de), [`0bddbb3`](https://github.com/TanStack/ai/commit/0bddbb3747e24731812c0c0e006d1592abdff65a), [`93dab2d`](https://github.com/TanStack/ai/commit/93dab2d8df36b4f544208c27ef54898d357f784d), [`f8160b5`](https://github.com/TanStack/ai/commit/f8160b5b7c4dd448c6298bdc193fa2df5b3a5563), [`76c4f52`](https://github.com/TanStack/ai/commit/76c4f524a8ebf20cf6833a69098ccfc18753eef7), [`6a18e9e`](https://github.com/TanStack/ai/commit/6a18e9e32c46b7be43b7fe92e2f56a5378990930), [`97800bb`](https://github.com/TanStack/ai/commit/97800bb0cb951b8674f4d40279ac68d200be7211), [`58a8848`](https://github.com/TanStack/ai/commit/58a8848d61b92dd5bf09f77b6d40435a825837ad), [`b9302a1`](https://github.com/TanStack/ai/commit/b9302a1c2f8b3c06304e5def1a5e87b3964b5d3e), [`46294dd`](https://github.com/TanStack/ai/commit/46294dd222592c414b1d1839e731cbff0da32c2a), [`56293f8`](https://github.com/TanStack/ai/commit/56293f8563ab8ef54eaaef30c9a196a1fb7b52d2), [`0f69074`](https://github.com/TanStack/ai/commit/0f69074a50275719745b8dd2b8f76ce167c13368), [`892ab57`](https://github.com/TanStack/ai/commit/892ab57f87120ac5ebbcb281abe8d772c0297f7c), [`c6f5cec`](https://github.com/TanStack/ai/commit/c6f5cecbc931e1c3e1a0ab49ae9dfcbc91596c4b), [`6d1d821`](https://github.com/TanStack/ai/commit/6d1d821701cd4aa0321490f0aae987c5f19661a4), [`0f69074`](https://github.com/TanStack/ai/commit/0f69074a50275719745b8dd2b8f76ce167c13368)]:
+  - @tanstack/ai@1.17.0
+  - @tanstack/ai-utils@1.3.0
+  - @tanstack/ai-persistence@1.3.0
+
 ## 0.10.0
 
 ### Minor Changes
